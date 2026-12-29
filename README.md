@@ -10,7 +10,7 @@ An open-source RIAA phono preamplifier board for the Bang & Olufsen **BeoGram 40
 
 | | |
 |---|---|
-| **Status** | Prototype v3 (SMD) – designed, not built yet. v2 was manufactured and tested working. |
+| **Status** | Rev. 3 (SMD) – built and working. Not measured yet. |
 | **Tool** | KiCad 10 |
 | **Board** | 2-layer, 1.6 mm, ~112 × 202 mm |
 | **Hardware licence** | [CERN-OHL-S v2](./LICENSE) |
@@ -143,7 +143,7 @@ Please post a **Build report** issue when you have built one, whether it worked 
 
 ## Known issues and roadmap
 
-- [ ] **v3 has not been built yet.** The hum, bias and mute-relay fixes are simulated and the board passes DRC/ERC, but they still need to be confirmed on a real board (see [CHANGELOG.md](./CHANGELOG.md)).
+- [x] **v3 has been built and works as expected** (December 2026). The figures for hum, bias and the mute relay are still calculated or simulated, not measured (see [CHANGELOG.md](./CHANGELOG.md)).
 - [ ] **Hum on some turntables (v2).** If a v3 board still hums, check the 30 V rail, P10, and whether the turntable joins the pickup returns to ground somewhere else (see the [design notes](./docs/design-notes.md#hum-and-ground-loops)).
 - [ ] **No measurements yet:** RIAA deviation, noise and THD are still missing.
 - [ ] **No installation guide or photos yet.**

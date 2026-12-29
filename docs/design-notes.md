@@ -1,6 +1,6 @@
 # Design notes
 
-Theory of operation for the BeoGram 4002 RIAA board. References are for the left channel (1xx). The right channel is the same with 2xx references. All figures are calculated or simulated from the schematic values and have **not been measured yet**. Measurements are very welcome.
+Theory of operation for the BeoGram 4002 RIAA board. References are for the left channel (1xx). The right channel is the same with 2xx references. Rev. 3 (v3 in these notes) has been built and works as expected, but all figures here are calculated or simulated from the schematic values and have **not been measured yet**. Measurements are very welcome.
 
 ## Signal path
 

@@ -4,7 +4,7 @@ Hardware revisions of the BeoGram 4002 RIAA board.
 
 ## [Unreleased]
 
-### Prototype v3 (designed, not built yet)
+### Rev. 3 (built and working, not measured yet)
 
 - **Hum:** the op-amp inputs are now biased from a filtered half-supply reference per channel (R23–R26, C34, C35) instead of 47 k / 47 k dividers straight from the supply. In simulation, supply ripple at the output drops from +13 dB to −42 dB at 100 Hz. R102, R112, R202 and R212 were removed.
 - **Input load:** the cartridge now sees 47 kΩ (R103 / R203) instead of 23.5 kΩ.
@@ -27,7 +27,7 @@ Hardware revisions of the BeoGram 4002 RIAA board.
 - **README:** new board render, and a simulated RIAA response chart made by `scripts/riaa_response.py`.
 - The OPA2134 footprint now has a 3D model (KiCad's SOIC-8).
 - ERC is clean (no-connect flags, PWR_FLAGs), and CI now fails on ERC errors. Net ties are left out of the BOM.
-- The silkscreen says "Prototype v3". The board file is saved with KiCad 10 and no longer opens in KiCad 9.
+- The silkscreen says "Rev. 3, 2026". The board file is saved with KiCad 10 and no longer opens in KiCad 9.
 
 ### Repository
 
