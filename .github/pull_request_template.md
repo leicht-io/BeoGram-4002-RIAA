@@ -10,6 +10,6 @@
 
 - [ ] ERC/DRC run, no new errors
 - [ ] PCB updated from schematic (F8)
-- [ ] New parts have `LCSC PN` or `PN` and a datasheet link
+- [ ] New parts have `Manufacturer` and `MPN`, and `LCSC PN` if JLCPCB can assemble them
 - [ ] No generated files committed (gerbers, zips, backups)
 - [ ] CHANGELOG.md updated (for hardware changes)

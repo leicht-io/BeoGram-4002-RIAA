@@ -205,8 +205,8 @@ def write_svg(fname, freqs, rel3, dev3, dev2):
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
          f'role="img" aria-labelledby="t d">',
          '<title id="t">Simulated RIAA response of the BeoGram 4002 RIAA board</title>',
-         '<desc id="d">Top: v3 response relative to 1 kHz, from +19 dB at 20 Hz to -20 dB at 20 kHz. '
-         'Bottom: deviation from the RIAA curve, within 0.1 dB from 50 Hz to 20 kHz for v3; '
+         '<desc id="d">Top: rev. 3 response relative to 1 kHz, from +19 dB at 20 Hz to -20 dB at 20 kHz. '
+         'Bottom: deviation from the RIAA curve, within 0.1 dB from 50 Hz to 20 kHz for rev. 3; '
          'v2 rises to +0.7 dB at 10 to 20 kHz.</desc>',
          f"<style>{STYLE}</style>",
          f'<rect class="surface" width="{W}" height="{H}" rx="8"/>',
@@ -215,7 +215,7 @@ def write_svg(fname, freqs, rel3, dev3, dev2):
          f'ideal source, 47 kΩ amplifier input. Not measured yet.</text>']
 
     # Panel 1: v3 response
-    o.append(f'<text class="panel" x="{LEFT}" y="{P1_TOP - 14}">Response relative to 1 kHz (dB), v3</text>')
+    o.append(f'<text class="panel" x="{LEFT}" y="{P1_TOP - 14}">Response relative to 1 kHz (dB), rev. 3</text>')
     panel(o, P1_TOP, P1_H, -25, 25, 10, lambda v: f"{v:+.0f}" if v else "0")
     o.append(f'<path class="line s1" d="{path(freqs, rel3, P1_TOP, P1_H, -25, 25)}"/>')
 
@@ -225,13 +225,13 @@ def write_svg(fname, freqs, rel3, dev3, dev2):
     panel(o, P2_TOP, P2_H, lo, hi, 0.5, lambda v: f"{v:+.1f}" if abs(v) > 1e-9 else "0")
     o.append(f'<path class="line s2" d="{path(freqs, dev2, P2_TOP, P2_H, lo, hi)}"/>')
     o.append(f'<path class="line s1" d="{path(freqs, dev3, P2_TOP, P2_H, lo, hi)}"/>')
-    for cls, dev, name in (("dot2", dev2, "v2"), ("dot1", dev3, "v3")):
+    for cls, dev, name in (("dot2", dev2, "v2"), ("dot1", dev3, "Rev. 3")):
         x, y = x_of(freqs[-1]), y_of(dev[-1], P2_TOP, P2_H, lo, hi)
         o.append(f'<circle class="{cls}" cx="{x:.1f}" cy="{y:.1f}" r="4"/>')
         o.append(f'<text class="end" x="{x + 10:.1f}" y="{y + 4:.1f}">{name} {dev[-1]:+.2f} dB</text>')
     # Legend (two series): line keys, text in ink
     lx = W - RIGHT - 250
-    for i, (cls, name) in enumerate((("s1", "v3 (this design)"), ("s2", "v2 (as built)"))):
+    for i, (cls, name) in enumerate((("s1", "Rev. 3"), ("s2", "v2"))):
         ly = P2_TOP - 18
         x0 = lx + i * 140
         o.append(f'<line class="line {cls}" x1="{x0}" x2="{x0 + 18}" y1="{ly - 4}" y2="{ly - 4}"/>')
